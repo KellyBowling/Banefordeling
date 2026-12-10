@@ -285,7 +285,7 @@ dialog::backdrop{background:rgba(16,24,40,.45)}
 </div></dialog>
 <div class="toast" id="toast"></div>
 
-<script id="memdata" type="application/json">{"v":0,"members":[]}</script>
+<script id="memdata" type="application/json">{"v": 1796932552414, "members": [[110, "Kjeld Jensen"], [124, "Lene Stocker"], [125, "Heinz Stocker"], [131, "Lisbeth Engelbrechtsen"], [134, "Inger Jørgensen"], [135, "Annette Yndal Nielsen"], [136, "John Søgaard Nielsen"], [139, "Vibeke Vangaa"], [140, "Sam Whitnell"], [145, "Per Ejlersen"], [146, "Jens Jørgensen"], [147, "Connie Engel Nielsen"], [148, "Svend Nielsen"], [149, "John Petersen"], [154, "Heinrich Nielsen"], [155, "Steffen Stripp"], [156, "Kjeld Morsø"], [158, "Pia Nielsen"], [159, "Niels Tiedjen"], [160, "Ole Jespersen"], [161, "Dan Otto Jensen"], [164, "Jannie Weinholt Pedersen"], [165, "Gert Holm Jensen"], [168, "Jan Petersen"], [170, "Kelly Green"], [171, "Hanne Green"], [172, "Erik Junge"], [173, "Jens Jensen"], [174, "Johnni Larsen"], [177, "Bjarne Sørensen"], [178, "Solveig R. Frederiksen"], [179, "Birthe Hansen"], [180, "John Hansen"], [181, "Torben Christensen"], [182, "Maj-Britt Forsberg"], [183, "Erik Næsted"], [184, "Mogens Persson"], [185, "Jannie Hansen"], [188, "Annette Henriksen"], [189, "Alex Holst Kristensen"], [190, "Kim Lemvig Petersen"]]}</script>
 <script>
 function setVH(){
   const h = Math.round((window.visualViewport && visualViewport.height) || innerHeight);
@@ -550,10 +550,10 @@ function renderMembers(){
     };
     L.appendChild(r);
   });
-  const dirty = !HOSTED && MVER > SAVED;
+  const dirty = MVER > SAVED;
   $("mdot").classList.toggle("on", dirty); $("bdot").classList.toggle("on", dirty);
   const n = $("mnote"); n.className = "note" + (dirty ? " dirty" : "");
-  n.textContent = "Ændringer er kun gemt i denne browser. Tryk 'Gem ny version' for at få en ny fil.";
+  n.textContent = "Ændringer er gemt på denne enhed. Tryk 'Gem ny version' og upload filen til GitHub for at gøre dem permanente.";
   const panelOpen = $("mfall").style.display === "block";
   document.querySelector("#dlg .foot").style.display = (dirty || panelOpen) ? "flex" : "none";
   $("msave").style.display = dirty ? "" : "none"; n.style.display = dirty ? "" : "none";
@@ -604,7 +604,7 @@ function showFallback(msg){
   renderMembers();
 }
 function saveVersion(){
-  const name = "Banefordeling-" + todayKey + ".html";
+  const name = HOSTED ? "index.html" : "Banefordeling-" + todayKey + ".html";
   hidePanel();
   try {
     const blob = new Blob([buildHtml()], {type:"text/html"});
