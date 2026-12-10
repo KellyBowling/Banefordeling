@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bane">
+<meta name="theme-color" content="#f3f4f7">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAGEUlEQVR4Xu3dTXbbRhBFYdPHQ4+1lGzG+8givA9vJkvR2HP7wCeQIBgEqn/QXfXqftOQItl9WWlCVPL45MTPHy+/nDwVVPj67fVRcbfupj0JAtY2K/ChQRNxTiPjvj1oIsbW3XHfFjQh48xdYXcPmpBRonfYn0se/Aoxo1TvZrpM6N5PCjn1mNbNE5qY0UuPlpqC7vEEgK3WpqqOHK0PCljUHEGKJzQxY5Sa1oqCrnkAoEVpc+agS38w0EtJe+aggQhMQZe8Q4A7WBu8DNr6g4C7WVo8DdryA4CRrpq8nNBAJE+DvnonALOctXkYNDHDu2eNcuSAlL+CZjojiqNWmdCQ8iFopjOi2TfLhIaUL1KvZrJ//n2tfgb/fX+pvi/evX3Bn+NGmZZ4rYjcbv1jACa00YiA9/aPSeDXCPrEjIitz4e4j/05cnDc+MhbyGcI+91y7GBC/y9SxFvb503cnzhyRA35yPpaMoed+jq0UszPpnY2j4znZ9WQj2Sb1qmCzhTyXpaw0xw5Mse8yPL6UwSdZTOvZFgH6SNHhg2spXoEkZ3QxHxOdX0kg1bdrN4U10kuaMVNupPaekkFrbY5oyitm0zQSpsyg8r6SQStshmzKaxj+Mt2CpuwOLqMNuu1Rb6kFzroWRvekyWeGa/T8rw8CnvkmLHJvVmjsd6up6jrGzbo6EojLb19ViGDjjo9oom4zuGCjrjIe7XTtvZ+LaKtd6i/KRy5uJ6uOsy2rPuMN1ONUEGPcLZx6z8b+cZCmTBHjhERWaeQ9XZKRqx/D2GCvltppKW3xxghgo4yHaxqX0/t/XqZ/fgW7oMesYi107b2fpGN2I8W7oNWVRpG6e2zch20+iZaX5/1dqN4ez5bXLabbI2D6959ELQTnqdeJG6PHCM3uPaxau+nwOtrdxs0UMNl0DPe/aWPWXp7RR7XwGXQs1g3yHo7jMeHwh2uOsTm7m8KmX7xePqNKUcOSCFoSCFoSHEVNOfnmDztm6uggVYEDSlch74J356bg6A746/G53Jz5PD0waKW9RcM1ttF4mX/3AQdXWmkpbeHDUFDCkF3UDtta++H5wgaUggaUggaUggaUgi6g9prsLX3Ax8KkQQTupPSaVt6e9gQdEfWSK23Qzm+nNQZfzU+F0HfhCk8B0cOSHETNN9riM3L/rkJGuiBoCGFoCGFoCHFVdBePligjKd9cxU00IqgIYWgIcVd0J7OY7jmbb/cBQ20IGhIcRm0t3+N4ZjHfXIZNFDLbdAe3/1453V/3AYN1CBoSHEdtNd/rWXneV9cBw2Uch+052mQkff9cB/0wvsiZhFhH0IEDViFCTrCdFAWZf3DBA1YhAo6ypRQE2ndQwXNB8TxIsW8CBc0UY8TLeawQQPPhJzQTOn7RZzO4Sd01EX3LvK6hp3Qq8iL71H09QwfNMePfqLHHP7IsaWwGTOprJ/EhOb40UYlZqkJTdR1lGKWDJoztZ1azLJBE/U1xZgXj58/Xn5dv/zY+F+svVMNeSX1ofAZ9U20yrAOKYLmCJLnz9hSHDn2Mh1BMkzlrZRBr5TDzhZyqjN0trN11pjTXOWwUJjWmUNepT5yPBMpbiL+iKBPeA6bkI8RtJGHuIn4GkFXGhE4AZcj6I5aIifePggaUtL86hs5EDSkEDSkEDSkEDSkEDSkfP767fUh9YqQ1tIyExpSCBpSCBpS3s7P/OcMtKl/V2T9LJhmQrd8cUhBltefIugsm3klwzq8Ba16+S7DJpZQXI9tuykmNPIgaEj5ELTqsQO69s0yoSHlr6DVprT69ddSSutx1GqKCa20iS0yrMNh0GpTepFhM8+ovf5njZ5+dTTDr8MRz9nATXHkQB6nQSsePRDbVZOXE/rqBwCjWFq8DHph+UHAnawNmoIGojAHbX2HAL2VtGcOmqMHZiiJeVEUNFFjpNKYF6e/WLnCL15wh5qQV8UTeqvlgYEjrU01Bc0RBD21xtx85NjjCIIaPULucuTY6/nEkEPvZpo+FJ5hWuNM75BXtwW9Imxs3RXysKC3iDunuyPeun1CP0Pc2kZG7CLoPQKPbVbAe78B4QokBC23IF4AAAAASUVORK5CYII=">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkJhbmVmb3JkZWxpbmciLCAic2hvcnRfbmFtZSI6ICJCYW5lIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJzdGFydF91cmwiOiAiLiIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmM2Y0ZjciLCAidGhlbWVfY29sb3IiOiAiI2Y0YTUxNiIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUxRQUFBQzBDQVlBQUFBOXpRWXlBQUFHRVVsRVFWUjRYdTNkVFhiYlJoQkZZZFBIUTQrMWxHekcrOGdpdkE5dkprdlIySFA3d0NlUUlCZ0Vxbi9RWGZYcWZ0T1FJdGw5V1dsQ1ZQTDQ1TVRQSHkrL25Ed1ZWUGo2N2ZWUmNiZnVwajBKQXRZMksvQ2hRUk54VGlQanZqMW9Jc2JXM1hIZkZqUWg0OHhkWVhjUG1wQlJvbmZZbjBzZS9Bb3hvMVR2WnJwTTZONVBDam4xbU5iTkU1cVkwVXVQbHBxQzd2RUVnSzNXcHFxT0hLMFBDbGpVSEVHS0p6UXhZNVNhMW9xQ3Jua0FvRVZwYythZ1MzOHcwRXRKZSthZ2dRaE1RWmU4UTRBN1dCdThETnI2ZzRDN1dWbzhEZHJ5QTRDUnJwcThuTkJBSkUrRHZub25BTE9jdFhrWU5ESER1MmVOY3VTQWxMK0Naam9qaXFOV21kQ1E4aUZvcGpPaTJUZkxoSWFVTDFLdlpySi8vbjJ0ZmdiL2ZYK3B2aS9ldlgzQm4rTkdtWlo0cllqY2J2MWpBQ2EwMFlpQTkvYVBTZURYQ1ByRWpJaXR6NGU0ai8wNWNuRGMrTWhieUdjSSs5MXk3R0JDL3k5U3hGdmI1MDNjbnpoeVJBMzV5UHBhTW9lZCtqcTBVc3pQcG5ZMmo0em5aOVdRajJTYjFxbUN6aFR5WHBhdzB4dzVNc2U4eVBMNlV3U2RaVE92WkZnSDZTTkhoZzJzcFhvRWtaM1F4SHhPZFgwa2cxYmRyTjRVMTBrdWFNVk51cFBhZWtrRnJiWTVveWl0bTB6UVNwc3lnOHI2U1FTdHNobXpLYXhqK010MkNwdXdPTHFNTnV1MVJiNmtGenJvV1J2ZWt5V2VHYS9UOHJ3OENudmttTEhKdlZtanNkNnVwNmpyR3pibzZFb2pMYjE5VmlHRGpqbzlvb200enVHQ2pyakllN1hUdHZaK0xhS3RkNmkvS1J5NXVKNnVPc3kyclB1TU4xT05VRUdQY0xaeDZ6OGIrY1pDbVRCSGpoRVJXYWVROVhaS1JxeC9EMkdDdmx0cHBLVzN4eGdoZ280eUhheHFYMC90L1hxWi9mZ1c3b01lc1lpMTA3YjJmcEdOMkk4VzdvTldWUnBHNmUyemNoMjAraVphWDUvMWRxTjRlejViWExhYmJJMkQ2OTU5RUxRVG5xZGVKRzZQSENNM3VQYXhhdStud090cmR4czBVTU5sMERQZS9hV1BXWHA3UlI3WHdHWFFzMWczeUhvN2pNZUh3aDJ1T3NUbTdtOEttWDd4ZVBxTktVY09TQ0ZvU0NGb1NIRVZOT2ZubUR6dG02dWdnVllFRFNsY2g3NEozNTZiZzZBNzQ2L0c1M0p6NVBEMHdhS1c5UmNNMXR0RjRtWC8zQVFkWFdta3BiZUhEVUZEQ2tGM1VEdHRhKytINXdnYVVnZ2FVZ2dhVWdnYVVnaTZnOXByc0xYM0F4OEtrUVFUdXBQU2FWdDZlOWdRZEVmV1NLMjNRem0rbk5RWmZ6VStGMEhmaENrOEIwY09TSEVUTk45cmlNM0wvcmtKR3VpQm9DR0ZvQ0dGb0NIRlZkQmVQbGlnaktkOWN4VTAwSXFnSVlXZ0ljVmQwSjdPWTdqbWJiL2NCUTIwSUdoSWNSbTB0MytONFpqSGZYSVpORkRMYmRBZTMvMTQ1M1YvM0FZTjFDQm9TSEVkdE5kL3JXWG5lVjljQncyVWNoKzA1Mm1Ra2ZmOWNCLzB3dnNpWmhGaEgwSUVEVmlGQ1RyQ2RGQVdaZjNEQkExWWhBbzZ5cFJRRTJuZFF3WE5COFR4SXNXOENCYzBVWThUTGVhd1FRUFBoSnpRVE9uN1Jaek80U2QwMUVYM0x2SzZocDNRcThpTDcxSDA5UXdmTk1lUGZxTEhIUDdJc2FXd0dUT3BySi9FaE9iNDBVWWxacWtKVGRSMWxHS1dESm96dFoxYXpMSkJFL1UxeFpnWGo1OC9YbjVkdi96WStGK3N2Vk1OZVNYMW9mQVo5VTIweXJBT0tZTG1DSkxuejloU0hEbjJNaDFCTWt6bHJaUkJyNVREemhaeXFqTjB0ck4xMXBqVFhPV3dVSmpXbVVOZXBUNXlQQk1wYmlMK2lLQlBlQTZia0k4UnRKR0h1SW40R2tGWEdoRTRBWmNqNkk1YUlpZmVQZ2dhVXRMODZoczVFRFNrRURTa0VEU2tFRFNrRURTa2ZQNzY3ZlVoOVlxUTF0SXlFeHBTQ0JwU0NCcFMzczdQL09jTXRLbC9WMlQ5TEpobVFyZDhjVWhCbHRlZkl1Z3NtM2tsd3pxOEJhMTYrUzdESnBaUVhJOXR1eWttTlBJZ2FFajVFTFRxc1FPNjlzMHlvU0hscjZEVnByVDY5ZGRTU3V0eDFHcUtDYTIwaVMweXJNTmgwR3BUZXBGaE04K292ZjVualo1K2RUVERyOE1SejluQVRYSGtRQjZuUVNzZVBSRGJWWk9YRS9ycUJ3Q2pXRnE4REhwaCtVSEFuYXdObW9JR29qQUhiWDJIQUwyVnRHY09tcU1IWmlpSmVWRVVORkZqcE5LWUY2ZS9XTG5DTDE1d2g1cVFWOFVUZXF2bGdZRWpyVTAxQmMwUkJEMjF4dHg4NU5qakNJSWFQVUx1Y3VUWTYvbkVrRVB2WnBvK0ZKNWhXdU5NNzVCWHR3VzlJbXhzM1JYeXNLQzNpRHVudXlQZXVuMUNQMFBjMmtaRzdDTG9QUUtQYlZiQWU3OEI0UW9rQkMyM0lGNEFBQUFBU1VWT1JLNUNZSUk9IiwgInNpemVzIjogIjE4MHgxODAiLCAidHlwZSI6ICJpbWFnZS9wbmcifV19">
+<title>Banefordeling</title>
+<style>
+:root{
+  --bg:#f3f4f7; --panel:#ffffff; --line:#d3d8e2; --text:#12182b; --mute:#4a5468;
+  --amber:#f2a516; --amberd:#8a5600; --amberbg:#fff2d6; --green:#0c7a4d; --greenbg:#e2f5ec; --red:#c8202f; --redbg:#fde8ea;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"SF Pro Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:18px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1700px;margin:0 auto;padding:22px}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto}
+.logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--amber);box-shadow:0 6px 16px rgba(242,165,22,.35)}
+.logo svg{width:30px;height:30px}
+h1{font-size:30px;letter-spacing:-.02em;font-weight:800}
+.date{color:var(--mute);font-size:17px;margin-top:2px}
+.stats{display:flex;gap:10px}
+.stat{padding:10px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line);min-width:128px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.stat b{display:block;font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat.ok b{color:var(--green)} .stat.warn b{color:var(--amberd)}
+.ghost{padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:16px;font-weight:600}
+.ghost:hover{color:var(--text);border-color:#9aa3b5}
+
+.app{display:grid;grid-template-columns:380px minmax(0,1fr) 340px;gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.pad{padding:22px}
+.label{font-size:14px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin-bottom:10px;font-weight:700}
+
+.display{height:96px;border-radius:14px;background:#eef0f5;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-size:62px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.display i{width:.62em;height:.1em;background:#b5bccb;border-radius:3px;display:inline-block;margin:0 .06em;transform:translateY(.28em)}
+.who{min-height:56px;margin:12px 2px 14px;font-size:23px;font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.2}
+.who.mute{color:var(--mute);font-weight:500}.who.bad{color:var(--red)}.who.dupe{color:var(--amberd)}.who.good{color:var(--green)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key{height:76px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:32px;font-weight:700;box-shadow:0 2px 0 var(--line);transition:transform .08s,background .15s}
+.key:hover{background:#f3f5f9} .key:active{transform:translateY(2px);box-shadow:none;background:#e8ebf2}
+.key.fn{font-size:26px;color:var(--mute);background:#f3f5f9}
+.pair{width:100%;margin-top:14px;padding:14px 16px;border-radius:14px;border:2px dashed #aab2c4;display:flex;align-items:center;gap:14px;text-align:left;font-size:20px}
+.pair .sw{width:50px;height:28px;border-radius:99px;background:#c3c9d6;position:relative;flex:none;transition:.2s}
+.pair .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.pair small{display:block;color:var(--mute);font-size:15px}
+.pair.on{border:2px solid var(--amber);background:var(--amberbg)}
+.pair.on .sw{background:var(--amber)} .pair.on .sw::after{left:25px}
+.pair:disabled{opacity:.45;cursor:not-allowed}
+.go{width:100%;margin-top:12px;height:76px;border-radius:16px;font-size:24px;font-weight:800;letter-spacing:.03em;color:#2a1b00;background:var(--amber);box-shadow:0 4px 0 #c78406;transition:.1s}
+.go:hover{filter:brightness(1.05)} .go:active{transform:translateY(3px);box-shadow:0 1px 0 #c78406} .go:disabled{background:#d9dde6;color:#8b94a7;box-shadow:0 4px 0 #bfc5d1;cursor:not-allowed}
+
+.result{margin-top:16px;border-radius:16px;padding:16px 20px;display:none;align-items:center;gap:18px;background:var(--greenbg);border:2px solid var(--green);animation:in .35s ease}
+.result.show{display:flex}
+.result.red{background:var(--redbg);border-color:var(--red)}
+.result .big{font-size:72px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--green)}
+.result.red .big{color:var(--red)}
+.result .t{font-size:16px;color:var(--mute)} .result .n{font-size:21px;font-weight:700}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lane{border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.lane .hd{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:var(--amberbg);border-bottom:1px solid #ecd9ac}
+.lane .hd b{font-size:15px;letter-spacing:.14em;color:var(--amberd);font-weight:800}
+.lane .hd em{font-style:normal;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.lane .hd small{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums;font-weight:600}
+.slot{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;border-bottom:1px solid #e6e9f0;font-size:19px}
+.slot:last-child{border-bottom:0}
+.slot .p{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none;background:#e9ecf3;color:var(--mute)}
+.slot.full .p{background:var(--amber);color:#2a1b00}
+.slot.empty .nm{color:#9aa3b5;font-weight:500}
+.slot.s4.full{background:var(--redbg)} .slot.s4.full .p{background:var(--red);color:#fff}
+.slot.s4.empty{border-top:2px dashed #e5a0a8} .slot.s4.empty .p{background:transparent;border:2px dashed #e08a94;color:var(--red)}
+.slot .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.slot.pop{animation:pop 2.2s ease}
+@keyframes pop{0%,40%{background:#ffe08a}100%{background:transparent}}
+.lane.filled{border-color:#e3c27a}
+
+.list{max-height:calc(100vh - 240px);overflow:auto;margin:0 -8px;padding:0 8px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 6px;border-bottom:1px solid #e6e9f0;font-size:18px}
+.row .i{width:28px;color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px;text-align:right}
+.row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.row .no{color:var(--mute);font-size:16px;font-variant-numeric:tabular-nums}
+.chip{padding:3px 12px;border-radius:99px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--amberbg);color:var(--amberd);border:1px solid #ecd9ac}
+.chip.red{background:var(--redbg);color:var(--red);border-color:#f0b4ba}
+.tag{font-size:12px;letter-spacing:.08em;color:var(--amberd);border:1px solid #d9b25c;padding:1px 7px;border-radius:6px;font-weight:700}
+.x{width:32px;height:32px;border-radius:8px;color:var(--mute);font-size:16px}.x:hover{background:var(--redbg);color:var(--red)}
+.tabs{display:flex;gap:4px;background:#eceff5;padding:4px;border-radius:12px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border-radius:9px;font-size:16px;color:var(--mute);font-weight:700}
+.tabs button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(16,24,40,.15)}
+.empty-note{color:var(--mute);font-size:17px;text-align:center;padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:#12182b;color:#fff;padding:14px 22px;border-radius:14px;transition:.25s;pointer-events:none;z-index:9;font-size:18px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+
+[hidden]{display:none!important}
+.menuwrap{position:relative}
+.burger{width:58px;height:58px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;position:relative;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.burger:hover{border-color:#9aa3b5}
+.burger .bdot{position:absolute;top:8px;right:8px;margin:0}
+.menu{position:absolute;right:0;top:66px;min-width:250px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(16,24,40,.22);padding:6px;z-index:30}
+.menu button{display:flex;align-items:center;width:100%;text-align:left;padding:16px 18px;border-radius:11px;font-size:20px;font-weight:700}
+.menu button:hover{background:#f1f3f8}
+.menu button.danger{color:var(--red)}
+#cdlg{width:min(480px,92vw)}
+#cdlg .cb{padding:26px 26px 22px}
+#cdlg h2{font-size:28px;font-weight:800;margin-bottom:10px}
+#cdlg p{font-size:19px;color:var(--mute);line-height:1.45;margin-bottom:22px}
+#cdlg .acts{display:flex;gap:12px}
+#cdlg .acts .btn{flex:1;height:64px;font-size:20px}
+.btn.danger{background:var(--red);color:#fff;box-shadow:0 3px 0 #8f1520}
+.step{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--red);margin-bottom:8px}
+.mrow input.ein{font-size:18px;padding:6px 10px;border-radius:9px}
+dialog{margin:auto;border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:90vh;color:var(--text);background:var(--panel);box-shadow:0 30px 80px rgba(16,24,40,.35)}
+dialog::backdrop{background:rgba(16,24,40,.45)}
+.dlg{display:flex;flex-direction:column;max-height:90vh}
+.dlg .top{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 12px}
+.dlg h2{font-size:26px;font-weight:800}
+.dlg .body{padding:0 24px;overflow:auto;flex:1}
+.dlg input{font:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--text);width:100%;min-width:0}
+.dlg input:focus{outline:none;border-color:var(--amber)}
+.addrow{display:grid;grid-template-columns:96px 1fr auto;gap:8px;margin:10px 0 8px}
+.btn{padding:12px 20px;border-radius:12px;font-weight:800;font-size:18px;background:var(--amber);color:#2a1b00;box-shadow:0 3px 0 #c78406}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.sec{background:#fff;border:2px solid var(--line);box-shadow:none;color:var(--text)}
+.msg{min-height:26px;font-size:16px;font-weight:600;color:var(--red);margin-bottom:6px}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #e6e9f0;font-size:19px}
+.mrow .no{width:52px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:700}
+.mrow .nm{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow button{padding:7px 12px;border-radius:9px;font-size:15px;font-weight:700;color:var(--mute);border:1px solid var(--line)}
+.mrow button.del{color:var(--red);border-color:#f0b4ba}
+.dlg .foot{padding:16px 24px 22px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dlg .foot .note{flex:1;min-width:180px;font-size:15px;color:var(--mute)}
+.dlg .foot .note.dirty{color:var(--amberd);font-weight:700}
+.dot{display:none;width:11px;height:11px;border-radius:50%;background:var(--red);margin-left:8px}
+.dot.on{display:inline-block}
+@media (max-width:1300px){.app{grid-template-columns:380px minmax(0,1fr)}.side{grid-column:1/-1}.list{max-height:420px}}
+@media (max-width:800px){
+  .mrow .nm{white-space:normal;line-height:1.2}.mrow{gap:8px;font-size:18px}.mrow .no{width:44px}.mrow button{padding:8px 10px}
+  .wrap{padding:14px}.app{grid-template-columns:1fr}
+  header{gap:12px;flex-wrap:wrap}
+  .brand{flex:1;min-width:0;margin-right:0}
+  h1{font-size:26px}
+  .menuwrap{order:2}
+  .stats{order:3;width:100%;gap:8px}
+  .stat{flex:1;min-width:0;padding:10px 12px}
+  .stat span{font-size:11px;letter-spacing:.03em}
+  .menu{min-width:230px;max-width:calc(100vw - 28px)}
+}
+@media print{.keysec,header .ghost{display:none}}
+
+/* ===== Alt på én skærm (iPad / computer) ===== */
+.stat[data-open]{cursor:pointer}
+#adlg .list{max-height:calc(var(--vh,1vh)*62)}
+@media (min-width:701px){
+  html,body{height:100%;overflow:hidden}
+  .wrap{height:var(--h,100dvh);max-width:none;padding:10px 14px 12px;display:flex;flex-direction:column}
+  header{flex:none;margin-bottom:10px;gap:14px;flex-wrap:nowrap}
+  .brand{gap:10px;min-width:0}
+  .logo{width:42px;height:42px;border-radius:12px}.logo svg{width:24px;height:24px}
+  h1{font-size:clamp(20px,calc(var(--vh,1vh)*3.2),26px)}
+  .date{font-size:clamp(12px,calc(var(--vh,1vh)*1.9),15px);margin-top:0}
+  .stats{gap:8px}
+  .stat{min-width:0;padding:4px 14px;display:flex;align-items:baseline;gap:8px;border-radius:12px}
+  .stat b{font-size:clamp(20px,calc(var(--vh,1vh)*3.4),28px)}
+  .stat span{font-size:11px;letter-spacing:.05em}
+  .burger{width:46px;height:46px;border-radius:12px}
+  .burger .bdot{top:6px;right:6px}
+  .menu{top:54px}
+  .wrap .app{flex:1;min-height:0;grid-template-columns:clamp(240px,26vw,300px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;align-items:stretch}
+  .keysec{display:flex;flex-direction:column;padding:12px;min-height:0}
+  .display{flex:none;height:clamp(50px,calc(var(--vh,1vh)*9),80px);font-size:clamp(32px,calc(var(--vh,1vh)*6),54px);border-radius:12px}
+  .who{flex:none;height:clamp(40px,calc(var(--vh,1vh)*7.5),64px);min-height:0;margin:4px 2px;font-size:clamp(16px,calc(var(--vh,1vh)*2.6),22px);overflow:hidden}
+  .keys{flex:1;min-height:0;gap:8px;grid-template-rows:repeat(4,minmax(0,1fr))}
+  .key{height:auto;min-height:0;border-radius:14px;font-size:clamp(22px,calc(var(--vh,1vh)*4),34px)}
+  .key.fn{font-size:clamp(18px,calc(var(--vh,1vh)*3),26px)}
+  .pair{flex:none;margin-top:8px;padding:6px 12px;gap:10px;font-size:clamp(15px,calc(var(--vh,1vh)*2.3),19px);border-radius:12px}
+  .pair .sw{width:44px;height:25px}.pair .sw::after{width:19px;height:19px}.pair.on .sw::after{left:22px}
+  .pair small{font-size:clamp(11px,calc(var(--vh,1vh)*1.6),13px);line-height:1.2}
+  .go{flex:none;height:clamp(46px,calc(var(--vh,1vh)*8),68px);margin-top:8px;font-size:clamp(18px,calc(var(--vh,1vh)*2.8),23px);border-radius:14px}
+  .result{flex:none;margin:4px 0;height:clamp(40px,calc(var(--vh,1vh)*7.5),64px);padding:4px 12px;gap:12px;border-width:2px;overflow:hidden}
+  .result .big{font-size:clamp(30px,calc(var(--vh,1vh)*6),50px)}
+  .result .n{font-size:clamp(15px,calc(var(--vh,1vh)*2.4),19px);line-height:1.15}
+  .result .t{font-size:clamp(10px,calc(var(--vh,1vh)*1.6),13px);line-height:1.15}
+  .lanesec{min-height:0;display:flex;flex-direction:column}
+  .lanes{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+  .lane{min-height:0;border-radius:14px}
+  .lane .hd{flex:0 0 20%;padding:0 12px;min-height:0}
+  .lane .hd b{font-size:clamp(10px,calc(var(--vh,1vh)*1.6),13px)}
+  .lane .hd em{font-size:clamp(22px,calc(var(--vh,1vh)*4.4),38px)}
+  .lane .hd small{font-size:clamp(11px,calc(var(--vh,1vh)*1.7),14px)}
+  .slot{flex:0 0 20%;min-height:0;padding:0 10px;gap:8px;font-size:clamp(13px,calc(var(--vh,1vh)*2.25),19px)}
+  .slot{gap:9px;padding:0 10px}
+  .slot .p{width:clamp(12px,calc(var(--vh,1vh)*2),16px);height:clamp(12px,calc(var(--vh,1vh)*2),16px);font-size:0}
+  .slot.s4.empty .p{border-width:2px}
+  .slot .nm{min-width:0}
+}
+@media (min-width:701px) and (max-width:900px){
+  .lanes{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+  .stat span{display:none}
+  .stat{padding:4px 12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1b00" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><circle cx="10" cy="7.5" r=".6" fill="#2a1b00"/><circle cx="13" cy="7" r=".6" fill="#2a1b00"/><circle cx="11.6" cy="10" r=".6" fill="#2a1b00"/><path d="M8 20h8"/></svg></div>
+      <div><h1>Banefordeling</h1><div class="date" id="date"></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat ok" data-open="arr"><b id="sIn">0</b><span>Mødt</span></div>
+      <div class="stat warn" data-open="abs"><b id="sAbs">0</b><span>Fraværende</span></div>
+      <div class="stat"><b id="sAll">0</b><span>Medlemmer</span></div>
+    </div>
+    <div class="menuwrap">
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="dot bdot" id="bdot"></span></button>
+      <div class="menu" id="menu" hidden>
+        <button id="fs">Fuld skærm</button>
+        <button id="overview">Ankomst &amp; fraværende</button>
+        <button id="members">Medlemmer<span class="dot" id="mdot"></span></button>
+        <button id="reset" class="danger">Nulstil dag</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <section class="card pad keysec">
+            <div class="display" id="disp"></div>
+      <div class="result" id="res"><div class="big" id="rBig"></div><div><div class="n" id="rName"></div><div class="t" id="rTxt"></div></div></div>
+      <div class="who mute" id="who">Tast nummer</div>
+      <div class="keys" id="keys"></div>
+      <button class="pair" id="pair"><span class="sw"></span><span><b>PAR</b><small>Sammen med forrige på samme bane</small></span></button>
+      <button class="go" id="go" disabled>TILDEL BANE</button>
+    </section>
+
+    <section class="lanesec">
+      <div class="lanes" id="lanes"></div>
+    </section>
+
+  </div>
+</div>
+<dialog id="adlg"><div class="dlg">
+  <div class="top"><h2>Oversigt</h2><button class="btn sec" id="aclose">Luk</button></div>
+  <div class="body" style="padding-bottom:20px">
+    <div class="tabs"><button class="on" data-t="arr">Ankomst</button><button data-t="abs">Fraværende</button></div>
+    <div class="list" id="list"></div>
+  </div>
+</div></dialog>
+<dialog id="dlg"><div class="dlg">
+  <div class="top"><h2>Medlemmer <span id="mcount" style="color:var(--mute);font-weight:600"></span></h2><button class="btn sec" id="mclose">Luk</button></div>
+  <div class="body">
+    <div class="label">Tilføj nyt medlem</div>
+    <div class="addrow"><input id="nNo" inputmode="numeric" maxlength="3" placeholder="Nr."><input id="nName" placeholder="Navn" autocomplete="off"><button class="btn" id="nAdd">Tilføj</button></div>
+    <div class="msg" id="mmsg"></div>
+    <details id="imp" style="margin:0 0 10px"><summary class="btn sec" style="display:inline-block;list-style:none;cursor:pointer">Importér / kopiér liste</summary>
+      <div style="margin-top:8px"><textarea id="itext" rows="5" placeholder="Ét medlem pr. linje, fx:&#10;110 Anders And&#10;124 Rasmus Klump" style="width:100%;font:inherit;font-size:17px;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="iok">Importér</button><button class="btn sec" id="icopy">Kopiér nuværende liste</button></div></div>
+    </details>
+    <input id="msearch" placeholder="Søg navn eller nummer…" style="margin-bottom:6px" autocomplete="off">
+    <div id="mlist"></div>
+  </div>
+  <div class="foot"><div class="note" id="mnote"></div><button class="btn" id="msave">Gem ny version</button>
+    <div id="mfall" style="display:none;flex-basis:100%;background:var(--greenbg);border:2px solid var(--green);border-radius:14px;padding:14px 16px">
+      <div id="mfmsg" style="font-size:16px;margin-bottom:10px"></div>
+      <a id="mflink" class="btn" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:var(--green);color:#fff;box-shadow:none"></a>
+      <button class="btn sec" id="mcopy" style="display:none">Kopiér kode</button>
+    </div></div>
+</div></dialog>
+<dialog id="cdlg"><div class="cb">
+  <div class="step" id="cstep"></div><h2 id="ctitle"></h2><p id="ctext"></p>
+  <div class="acts"><button class="btn sec" id="cno">Annuller</button><button class="btn" id="cyes">OK</button></div>
+</div></dialog>
+<div class="toast" id="toast"></div>
+
+<script id="memdata" type="application/json">{"v":0,"members":[]}</script>
+<script>
+function setVH(){
+  const h = Math.round((window.visualViewport && visualViewport.height) || innerHeight);
+  const r = document.documentElement.style; r.setProperty("--h", h + "px"); r.setProperty("--vh", (h/100) + "px");
+}
+setVH(); addEventListener("resize", setVH); addEventListener("orientationchange", () => setTimeout(setVH, 250));
+if (window.visualViewport) visualViewport.addEventListener("resize", setVH);
+const EMBED = JSON.parse(document.getElementById("memdata").textContent);
+const HOSTED = /^https?:$/.test(location.protocol);
+const MKEY = "banefordeling-members-v1";
+let MEMBERS = EMBED.members, MVER = EMBED.v;
+try { const m = JSON.parse(localStorage.getItem(MKEY)); if (m && m.v > EMBED.v) { MEMBERS = m.members; MVER = m.v; } } catch(e){}
+let byNo = new Map(MEMBERS);
+const SKEY = "banefordeling-saved-v1";
+let SAVED = EMBED.v;
+try { SAVED = Math.max(SAVED, +localStorage.getItem(SKEY) || 0); } catch(e){}
+function markSaved(){ SAVED = MVER; try { localStorage.setItem(SKEY, String(SAVED)); } catch(e){} renderMembers(); }
+const LANES = 12;
+const LATE = [[2,4],[3,4],[8,4],[9,4],[12,4]];       // x,4 – "4 på banen" (rød)
+const KEY = "banefordeling-v1";
+const $ = id => document.getElementById(id);
+const todayKey = new Date().toISOString().slice(0,10);
+const fmt = (l,p) => String(l);
+
+let st = {date: todayKey, arrivals: []};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.date === todayKey) st = s; } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+
+let typed = "", pairOn = false, tab = "arr", lastKeys = [], last = null;
+
+const used = () => new Set(st.arrivals.map(a => a.lane + "." + a.pos));
+const find = no => st.arrivals.find(a => a.no === no);
+const rnd = arr => arr[Math.floor(Math.random()*arr.length)];
+
+function draw(wantPair){
+  const u = used(), prev = st.arrivals[st.arrivals.length-1];
+  if (wantPair && prev){
+    // 1) Plads til begge på samme bane (maks. 3)
+    for (let p = 1; p <= 3; p++) if (!u.has(prev.lane+"."+p)) return {lane:prev.lane,pos:p,pair:true};
+    // 2) Banen er fuld: flyt forrige + ny person som par til en ny bane
+    const targets = [];
+    for (let l=1;l<=LANES;l++){
+      const free = [1,2,3].filter(p => !u.has(l+"."+p));
+      if (free.length >= 2 && l !== prev.lane) targets.push({l, free});
+    }
+    if (targets.length){
+      const full = targets.filter(t => t.free.length === 3);
+      const t = rnd(full.length ? full : targets);
+      return {lane:t.l, pos:t.free[1], pair:true, move:{no:prev.no, fromLane:prev.lane, lane:t.l, pos:t.free[0]}};
+    }
+    // 3) Ingen ny bane: 4 på banen
+    if (!u.has(prev.lane+".4")) return {lane:prev.lane,pos:4,pair:true};
+  }
+  const free = [];
+  for (let l=1;l<=LANES;l++) for (let p=1;p<=3;p++) if(!u.has(l+"."+p)) free.push([l,p]);
+  if (free.length){ const [l,p]=rnd(free); return {lane:l,pos:p,pair:false}; }
+  const late = LATE.filter(([l,p]) => !u.has(l+"."+p));
+  if (late.length){ const [l,p]=rnd(late); return {lane:l,pos:p,pair:false}; }
+  return null;
+}
+
+function add(){
+  const no = +typed, name = byNo.get(no);
+  if (!name || find(no)) return;
+  const d = draw(pairOn);
+  if (!d){ toast("Alle baner er optaget"); return; }
+  const {move, ...rest} = d;
+  let moved = null;
+  if (move){
+    const pv = find(move.no); pv.lane = move.lane; pv.pos = move.pos; pv.pair = true;
+    moved = {name: byNo.get(move.no), fromLane: move.fromLane};
+  }
+  st.arrivals.push({no, ...rest, t: Date.now()});
+  save();
+  lastKeys = [d.lane+"."+d.pos]; if (move) lastKeys.push(move.lane+"."+move.pos);
+  last = {name, ...rest, moved};
+  typed = ""; pairOn = false;
+  render(true);
+}
+
+function remove(no){
+  st.arrivals = st.arrivals.filter(a => a.no !== no); save(); last = null; lastKeys = []; render();
+}
+
+/* ---------- render ---------- */
+function renderDisplay(){
+  const d = $("disp"); d.innerHTML = "";
+  for (let i=0;i<3;i++){
+    if (typed[i]) { const s=document.createElement("span"); s.textContent=typed[i]; d.appendChild(s); }
+    else d.appendChild(document.createElement("i"));
+  }
+  const who = $("who"), no = +typed, name = byNo.get(no), dupe = typed.length===3 && find(no);
+  who.className = "who";
+  if (!MEMBERS.length){ who.classList.add("bad"); who.style.fontSize = "15px"; who.textContent = "Ingen medlemmer endnu: menu → Medlemmer → Importér liste"; }
+  else if (!typed){ who.classList.add("mute"); who.textContent = "Tast nummer"; }
+  else if (typed.length<3){ who.classList.add("mute"); who.textContent = "…"; }
+  else if (!name){ who.classList.add("bad"); who.textContent = "Ukendt medlemsnummer"; }
+  else if (dupe){ who.classList.add("dupe"); who.textContent = name + " er allerede på bane " + fmt(dupe.lane,dupe.pos); }
+  else { who.classList.add("good"); who.textContent = name; }
+  $("go").disabled = !(name && !dupe);
+  const pb = $("pair"); pb.disabled = st.arrivals.length === 0; pb.classList.toggle("on", pairOn && !pb.disabled);
+}
+
+function renderResult(){
+  const r = $("res");
+  if (!last){ r.classList.remove("show","red"); $("who").style.display = ""; return; }
+  r.classList.add("show"); r.classList.toggle("red", last.pos===4); $("who").style.display = "none";
+  $("rBig").textContent = fmt(last.lane,last.pos);
+  $("rName").textContent = last.name;
+  $("rTxt").textContent = "Gå til bane " + last.lane + (last.pair ? " · par" : "") + (last.pos===4 ? " · 4 på banen" : "") + (last.moved ? " · " + last.moved.name + " er flyttet med fra bane " + last.moved.fromLane : "");
+}
+
+function renderLanes(){
+  const map = new Map(st.arrivals.map(a => [a.lane+"."+a.pos, a]));
+  const el = $("lanes"); el.innerHTML = "";
+  for (let l=1;l<=LANES;l++){
+    const has4 = LATE.some(x=>x[0]===l);
+    const maxp = (has4 || map.has(l+".4")) ? 4 : 3;
+    let n = 0; for (let p=1;p<=4;p++) if (map.has(l+"."+p)) n++;
+    const lane = document.createElement("div"); lane.className = "lane" + (n?" filled":"");
+    lane.innerHTML = `<div class="hd"><b>BANE</b><em>${l}</em><small>${n}/${maxp}</small></div>`;
+    for (let p=1;p<=maxp;p++){
+      const a = map.get(l+"."+p), s = document.createElement("div");
+      s.className = "slot " + (a?"full":"empty") + (p===4?" s4":"") + (lastKeys.includes(l+"."+p) ? " pop":"");
+      const nm = a ? byNo.get(a.no) : (p===4 ? "4. spiller" : "Ledig");
+      s.innerHTML = `<span class="p">${p}</span><span class="nm"></span>`;
+      const span = s.querySelector(".nm"); span.textContent = nm;
+      
+      lane.appendChild(s);
+    }
+    el.appendChild(lane);
+  }
+  fitNames();
+}
+
+function fitNames(){
+  document.querySelectorAll(".slot.full .nm").forEach(el => {
+    el.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 11) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
+}
+addEventListener("resize", fitNames);
+function renderList(){
+  const L = $("list"); L.innerHTML = "";
+  if (tab==="arr"){
+    if (!st.arrivals.length){ L.innerHTML = '<div class="empty-note">Ingen er mødt endnu</div>'; return; }
+    [...st.arrivals].reverse().forEach((a,i,arr) => {
+      const r = document.createElement("div"); r.className = "row";
+      const idx = arr.length - i;
+      r.innerHTML = `<span class="i">${idx}</span><span class="nm"></span>${a.pair?'<span class="tag">PAR</span>':''}<span class="chip${a.pos===4?' red':''}">${fmt(a.lane,a.pos)}</span><button class="x" title="Fjern">✕</button>`;
+      r.querySelector(".nm").textContent = byNo.get(a.no);
+      r.querySelector(".x").onclick = () => remove(a.no);
+      L.appendChild(r);
+    });
+  } else {
+    const absent = MEMBERS.filter(([no]) => !find(no));
+    if (!absent.length){ L.innerHTML = '<div class="empty-note">Alle er mødt 🎳</div>'; return; }
+    absent.forEach(([no,name]) => {
+      const r = document.createElement("div"); r.className = "row";
+      r.innerHTML = `<span class="nm"></span><span class="no">${no}</span>`;
+      r.querySelector(".nm").textContent = name; L.appendChild(r);
+    });
+  }
+}
+
+function renderStats(){
+  $("sIn").textContent = st.arrivals.length;
+  $("sAll").textContent = MEMBERS.length;
+  $("sAbs").textContent = MEMBERS.length - st.arrivals.length;
+}
+
+function render(flash){ renderDisplay(); renderResult(); renderLanes(); renderList(); renderStats(); }
+
+/* ---------- input ---------- */
+function press(k){
+  if (k==="del") typed = typed.slice(0,-1);
+  else if (typed.length < 3) typed += k;
+  if (last && typed) { last = null; renderResult(); }
+  renderDisplay();
+}
+(function buildKeys(){
+  const k = $("keys");
+  ["1","2","3","4","5","6","7","8","9","clr","0","del"].forEach(x => {
+    const b = document.createElement("button"); b.className = "key" + (isNaN(x)?" fn":"");
+    b.textContent = x==="del" ? "⌫" : x==="clr" ? "C" : x;
+    b.onclick = () => x==="clr" ? (typed="", renderDisplay()) : press(x);
+    k.appendChild(b);
+  });
+})();
+$("go").onclick = add;
+$("pair").onclick = () => { pairOn = !pairOn; renderDisplay(); };
+function setTab(t){ tab = t; document.querySelectorAll("#adlg .tabs button").forEach(x => x.classList.toggle("on", x.dataset.t===t)); renderList(); }
+document.querySelectorAll("#adlg .tabs button").forEach(b => b.onclick = () => setTab(b.dataset.t));
+function openOverview(t){ closeMenu(); setTab(t || tab); $("adlg").showModal(); }
+$("overview").onclick = () => openOverview("arr");
+document.querySelectorAll(".stat[data-open]").forEach(el => el.onclick = () => openOverview(el.dataset.open));
+$("aclose").onclick = () => $("adlg").close();
+/* ---------- egen bekræftelse (virker overalt, ingen browser-popups) ---------- */
+function ask(step, title, text, yesLabel, danger){
+  return new Promise(res => {
+    const d = $("cdlg"), yes = $("cyes"), no = $("cno");
+    $("cstep").textContent = step || ""; $("ctitle").textContent = title; $("ctext").textContent = text;
+    yes.textContent = yesLabel; yes.className = "btn" + (danger ? " danger" : "");
+    let v = false;
+    d.onclose = () => { d.onclose = null; yes.onclick = no.onclick = null; res(v); };
+    yes.onclick = () => { v = true; d.close(); }; no.onclick = () => { v = false; d.close(); };
+    d.showModal(); no.focus();
+  });
+}
+async function resetDay(){
+  const n = st.arrivals.length;
+  if (!await ask("Trin 1 af 2", "Nulstil dagen?", n + " ankomster og alle banetildelinger slettes. Medlemslisten bliver ikke ændret.", "Fortsæt")) return;
+  if (!await ask("Trin 2 af 2", "Er du helt sikker?", "Det kan ikke fortrydes. Alle på banerne fjernes nu.", "Ja, nulstil nu", true)) return;
+  st = {date:todayKey, arrivals:[]}; save(); typed = ""; pairOn = false; last = null; lastKeys = []; render();
+  toast("Dagen er nulstillet");
+}
+/* ---------- menu ---------- */
+const menu = $("menu"), burger = $("burger");
+const closeMenu = () => { menu.hidden = true; burger.setAttribute("aria-expanded","false"); };
+burger.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; burger.setAttribute("aria-expanded", String(!menu.hidden)); };
+document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+$("reset").onclick = () => { closeMenu(); resetDay(); };
+{ const d = document.documentElement, rf = d.requestFullscreen || d.webkitRequestFullscreen;
+  if (!rf || navigator.standalone || matchMedia("(display-mode:standalone)").matches) $("fs").hidden = true;
+  $("fs").onclick = () => { closeMenu(); try { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else rf.call(d); } catch(e){} }; }
+document.addEventListener("keydown", e => {
+  if ($("dlg").open || $("adlg").open || $("cdlg").open || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.ctrlKey||e.metaKey||e.altKey) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key==="Backspace") press("del");
+  else if (e.key==="Enter") add();
+  else if (e.key==="p"||e.key==="P") { if(!$("pair").disabled){ pairOn=!pairOn; renderDisplay(); } }
+  else if (e.key==="Escape") { typed=""; renderDisplay(); }
+});
+
+/* ---------- medlemmer ---------- */
+const clean = n => n.replace(/\s+/g," ").trim();
+function commitMembers(){
+  hidePanel(); MEMBERS.sort((a,b)=>a[0]-b[0]); byNo = new Map(MEMBERS); MVER = Date.now();
+  try { localStorage.setItem(MKEY, JSON.stringify({v:MVER, members:MEMBERS})); } catch(e){}
+  renderMembers(); render();
+}
+function mmsg(t, ok){ const m = $("mmsg"); m.textContent = t || ""; m.style.color = ok ? "var(--green)" : ""; }
+function renderMembers(){
+  const q = $("msearch").value.trim().toLowerCase(), L = $("mlist"); L.innerHTML = "";
+  $("mcount").textContent = "(" + MEMBERS.length + ")";
+  MEMBERS.filter(([no,n]) => !q || String(no).includes(q) || n.toLowerCase().includes(q)).forEach(([no,name]) => {
+    const r = document.createElement("div"); r.className = "mrow";
+    r.innerHTML = '<span class="no"></span><span class="nm"></span><button class="ed">Ret</button><button class="del">Fjern</button>';
+    r.querySelector(".no").textContent = no; r.querySelector(".nm").textContent = name;
+    r.querySelector(".ed").onclick = () => {
+      const nm = r.querySelector(".nm"), inp = document.createElement("input");
+      inp.className = "ein"; inp.value = name; nm.replaceChildren(inp); inp.focus(); inp.select();
+      const ed = r.querySelector(".ed"); ed.textContent = "Gem";
+      const save = () => { const v = clean(inp.value); if (v) { MEMBERS = MEMBERS.map(m => m[0]===no ? [no, v] : m); commitMembers(); } else renderMembers(); };
+      ed.onclick = save; inp.onkeydown = e => { if (e.key==="Enter") save(); if (e.key==="Escape") renderMembers(); };
+    };
+    r.querySelector(".del").onclick = async () => {
+      if (find(no)) { mmsg(name + " er mødt i dag – fjern først ankomsten."); return; }
+      if (await ask("", "Fjern medlem?", name + " (nr. " + no + ") fjernes fra medlemslisten.", "Ja, fjern", true)) { MEMBERS = MEMBERS.filter(m => m[0]!==no); mmsg(""); commitMembers(); }
+    };
+    L.appendChild(r);
+  });
+  const dirty = !HOSTED && MVER > SAVED;
+  $("mdot").classList.toggle("on", dirty); $("bdot").classList.toggle("on", dirty);
+  const n = $("mnote"); n.className = "note" + (dirty ? " dirty" : "");
+  n.textContent = "Ændringer er kun gemt i denne browser. Tryk 'Gem ny version' for at få en ny fil.";
+  const panelOpen = $("mfall").style.display === "block";
+  document.querySelector("#dlg .foot").style.display = (dirty || panelOpen) ? "flex" : "none";
+  $("msave").style.display = dirty ? "" : "none"; n.style.display = dirty ? "" : "none";
+}
+function importList(){
+  let n = 0;
+  $("itext").value.split(/\r?\n/).forEach(line => {
+    const m = line.match(/^\s*(\d{3})\s*[;,\t ]\s*(.+?)\s*$/); if (!m) return;
+    const no = +m[1], name = clean(m[2]); if (!name) return;
+    const i = MEMBERS.findIndex(x => x[0]===no); if (i>=0) MEMBERS[i] = [no,name]; else MEMBERS.push([no,name]); n++;
+  });
+  if (!n) return mmsg("Ingen gyldige linjer. Brug fx: 110 Anders And");
+  $("itext").value = ""; $("imp").open = false; commitMembers(); mmsg(n + " medlemmer importeret ✓", true);
+}
+function copyList(){
+  const t = MEMBERS.map(m => m[0] + " " + m[1]).join("\n"); let ok = false;
+  try { const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0,t.length); ok = document.execCommand("copy"); a.remove(); } catch(e){}
+  if (!ok) $("itext").value = t; mmsg(ok ? "Listen er kopieret ✓" : "Kopiér listen fra feltet herunder.", ok);
+}
+function addMember(){
+  const no = parseInt($("nNo").value,10), name = clean($("nName").value);
+  if (!(no>=100 && no<=999)) return mmsg("Nummer skal være 3 cifre (100–999).");
+  if (!name) return mmsg("Skriv et navn.");
+  if (byNo.has(no)) return mmsg("Nr. " + no + " er allerede " + byNo.get(no) + ".");
+  MEMBERS.push([no,name]); $("nNo").value = ""; $("nName").value = ""; mmsg(""); commitMembers();
+  $("msearch").value = ""; renderMembers(); toast(name + " er tilføjet");
+}
+function buildHtml(){
+  const c = document.documentElement.cloneNode(true);
+  c.querySelector("#memdata").textContent = JSON.stringify({v:MVER, members:MEMBERS}).replace(/</g,"\\u003c");
+  ["lanes","list","disp","keys","mlist"].forEach(id => c.querySelector("#"+id).innerHTML = "");
+  ["rBig","rName","rTxt","mcount"].forEach(id => c.querySelector("#"+id).textContent = "");
+  ["sIn","sAbs","sAll"].forEach(id => c.querySelector("#"+id).textContent = "0"); c.querySelector("#mdot").className = "dot"; c.querySelector("#bdot").className = "dot bdot"; c.querySelector("#res").className = "result"; c.querySelector("#who").className = "who mute"; c.querySelector("#who").textContent = "Tast nummer";
+  c.querySelector("#dlg").removeAttribute("open"); c.querySelector("#cdlg").removeAttribute("open"); c.querySelector("#adlg").removeAttribute("open"); c.querySelector("#menu").hidden = true; c.querySelector("#mfall").style.display = "none"; c.querySelector("#mflink").removeAttribute("href"); c.querySelector("#toast").className = "toast";
+  return "<!doctype html>\n" + c.outerHTML;
+}
+let lastFile = null, lastUrl = null;
+const isTouch = () => matchMedia("(pointer:coarse)").matches;
+function canShareFile(){ try { return !!(lastFile && navigator.canShare && navigator.canShare({files:[lastFile]})); } catch(e){ return false; } }
+function hidePanel(){ $("mfall").style.display = "none"; }
+function showFallback(msg){
+  const f = $("mfall"); f.style.display = "block"; $("mfmsg").textContent = msg;
+  const a = $("mflink"), touch = isTouch();
+  // På telefon bruges aldrig et direkte link: i en forhåndsvisning åbner det en død side, der "fryser"
+  if (lastUrl && !touch) { a.href = lastUrl; a.download = lastFile ? lastFile.name : "Banefordeling.html"; a.textContent = "Hent filen igen"; a.style.display = "inline-block"; }
+  else a.style.display = "none";
+  $("mcopy").style.display = touch ? "inline-block" : "none";
+  renderMembers();
+}
+function saveVersion(){
+  const name = "Banefordeling-" + todayKey + ".html";
+  hidePanel();
+  try {
+    const blob = new Blob([buildHtml()], {type:"text/html"});
+    try { lastFile = new File([blob], name, {type:"text/html"}); } catch(e){ lastFile = null; }
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+  } catch(e){ lastFile = null; lastUrl = null; showFallback("Kunne ikke lave filen: " + e.message); return; }
+  if (isTouch()) {
+    if (canShareFile()) {
+      // Ét tryk: åbn delingsmenuen direkte (vælg "Gem i Filer")
+      navigator.share({files:[lastFile]}).then(() => { markSaved(); mmsg("Ny version er gemt ✓", true); })
+        .catch(e => { if (e.name !== "AbortError") showFallback("Kunne ikke åbne delingsmenuen. Åbn filen i Safari, eller kopiér koden og gem den som en .html-fil."); });
+    } else {
+      showFallback("Filen kan ikke gemmes herfra. Åbn Banefordeling.html i Safari og tryk 'Gem ny version' dér – eller kopiér koden og gem den som en .html-fil.");
+    }
+    return;
+  }
+  try { const a = document.createElement("a"); a.href = lastUrl; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); } catch(e){}
+  markSaved(); mmsg("Ny version er hentet ✓", true);
+  showFallback("Hvis filen ikke dukkede op, så tryk her:");
+}
+function copyCode(){
+  const html = buildHtml(); let ok = false;
+  try { const t = document.createElement("textarea"); t.value = html; t.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(t); t.focus(); t.select(); t.setSelectionRange(0, html.length); ok = document.execCommand("copy"); t.remove(); } catch(e){}
+  $("mfmsg").textContent = ok ? "Koden er kopieret. Indsæt den i en ny tekstfil og gem den som .html." : "Kopiering virkede ikke her. Åbn filen i Safari.";
+}
+$("members").onclick = () => { closeMenu(); mmsg(""); hidePanel(); renderMembers(); $("dlg").showModal(); };
+$("mclose").onclick = () => { hidePanel(); $("dlg").close(); renderMembers(); };
+$("nAdd").onclick = addMember; $("iok").onclick = importList; $("icopy").onclick = copyList;
+$("nName").addEventListener("keydown", e => { if (e.key==="Enter") addMember(); });
+$("msearch").addEventListener("input", renderMembers);
+$("msave").onclick = saveVersion; $("mcopy").onclick = copyCode;
+let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2200); }
+
+{const d=new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("date").textContent=d.charAt(0).toUpperCase()+d.slice(1);}
+render(); renderMembers();
+</script>
+</body>
+</html>
