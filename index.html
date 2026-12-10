@@ -264,6 +264,21 @@ dialog::backdrop{background:rgba(16,24,40,.45)}
   <div class="body">
     <div class="label">Tilføj nyt medlem</div>
     <div class="addrow"><input id="nNo" inputmode="numeric" maxlength="3" placeholder="Nr."><input id="nName" placeholder="Navn" autocomplete="off"><button class="btn" id="nAdd">Tilføj</button></div>
+    <details id="gh" hidden style="margin:0 0 10px"><summary class="btn sec" style="display:inline-block;list-style:none;cursor:pointer">GitHub-synkronisering</summary>
+      <div style="margin-top:8px;font-size:16px;line-height:1.45">
+        <div id="ghstat" style="font-weight:700;margin-bottom:8px"></div>
+        <div id="ghsetup">
+          <div style="color:var(--mute);margin-bottom:8px">Så gemmes medlemmerne automatisk på GitHub, hver gang du ændrer dem. Opret en token én gang:<br>
+          1. github.com → profilbillede → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b><br>
+          2. <b>Repository access</b>: Only select repositories → <b>Banefordeling</b><br>
+          3. <b>Permissions</b> → Repository permissions → <b>Contents: Read and write</b><br>
+          4. Generate, kopiér token og indsæt den her:</div>
+          <input id="ghtok" type="password" autocomplete="off" autocapitalize="off" placeholder="github_pat_…" style="margin-bottom:8px">
+          <button class="btn" id="ghsave">Forbind</button>
+        </div>
+        <div id="ghon" hidden style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="ghnow">Synk nu</button><button class="btn sec" id="ghoff">Fjern token</button></div>
+      </div>
+    </details>
     <div class="msg" id="mmsg"></div>
     <details id="imp" style="margin:0 0 10px"><summary class="btn sec" style="display:inline-block;list-style:none;cursor:pointer">Importér / kopiér liste</summary>
       <div style="margin-top:8px"><textarea id="itext" rows="5" placeholder="Ét medlem pr. linje, fx:&#10;110 Anders And&#10;124 Rasmus Klump" style="width:100%;font:inherit;font-size:17px;padding:10px;border:2px solid var(--line);border-radius:12px"></textarea>
@@ -285,7 +300,7 @@ dialog::backdrop{background:rgba(16,24,40,.45)}
 </div></dialog>
 <div class="toast" id="toast"></div>
 
-<script id="memdata" type="application/json">{"v":0,"members":[]}</script>
+<script id="memdata" type="application/json">{"v": 1796932552414, "members": [[110, "Kjeld Jensen"], [124, "Lene Stocker"], [125, "Heinz Stocker"], [131, "Lisbeth Engelbrechtsen"], [134, "Inger Jørgensen"], [135, "Annette Yndal Nielsen"], [136, "John Søgaard Nielsen"], [139, "Vibeke Vangaa"], [140, "Sam Whitnell"], [145, "Per Ejlersen"], [146, "Jens Jørgensen"], [147, "Connie Engel Nielsen"], [148, "Svend Nielsen"], [149, "John Petersen"], [154, "Heinrich Nielsen"], [155, "Steffen Stripp"], [156, "Kjeld Morsø"], [158, "Pia Nielsen"], [159, "Niels Tiedjen"], [160, "Ole Jespersen"], [161, "Dan Otto Jensen"], [164, "Jannie Weinholt Pedersen"], [165, "Gert Holm Jensen"], [168, "Jan Petersen"], [170, "Kelly Green"], [171, "Hanne Green"], [172, "Erik Junge"], [173, "Jens Jensen"], [174, "Johnni Larsen"], [177, "Bjarne Sørensen"], [178, "Solveig R. Frederiksen"], [179, "Birthe Hansen"], [180, "John Hansen"], [181, "Torben Christensen"], [182, "Maj-Britt Forsberg"], [183, "Erik Næsted"], [184, "Mogens Persson"], [185, "Jannie Hansen"], [188, "Annette Henriksen"], [189, "Alex Holst Kristensen"], [190, "Kim Lemvig Petersen"]]}</script>
 <script>
 function setVH(){
   const h = Math.round((window.visualViewport && visualViewport.height) || innerHeight);
@@ -527,7 +542,7 @@ const clean = n => n.replace(/\s+/g," ").trim();
 function commitMembers(){
   hidePanel(); MEMBERS.sort((a,b)=>a[0]-b[0]); byNo = new Map(MEMBERS); MVER = Date.now();
   try { localStorage.setItem(MKEY, JSON.stringify({v:MVER, members:MEMBERS})); } catch(e){}
-  renderMembers(); render();
+  renderMembers(); render(); schedulePush();
 }
 function mmsg(t, ok){ const m = $("mmsg"); m.textContent = t || ""; m.style.color = ok ? "var(--green)" : ""; }
 function renderMembers(){
@@ -550,12 +565,13 @@ function renderMembers(){
     };
     L.appendChild(r);
   });
-  const dirty = !HOSTED && MVER > SAVED;
+  const dirty = MVER > SAVED;
   $("mdot").classList.toggle("on", dirty); $("bdot").classList.toggle("on", dirty);
   const n = $("mnote"); n.className = "note" + (dirty ? " dirty" : "");
-  n.textContent = "Ændringer er kun gemt i denne browser. Tryk 'Gem ny version' for at få en ny fil.";
+  n.textContent = "Ændringer er gemt på denne enhed. Tryk 'Gem ny version' og upload filen til GitHub for at gøre dem permanente.";
   const panelOpen = $("mfall").style.display === "block";
-  document.querySelector("#dlg .foot").style.display = (dirty || panelOpen) ? "flex" : "none";
+  document.querySelector("#dlg .foot").style.display = (!HOSTED && (dirty || panelOpen)) ? "flex" : "none";
+  updateGh();
   $("msave").style.display = dirty ? "" : "none"; n.style.display = dirty ? "" : "none";
 }
 function importList(){
@@ -604,7 +620,7 @@ function showFallback(msg){
   renderMembers();
 }
 function saveVersion(){
-  const name = "Banefordeling-" + todayKey + ".html";
+  const name = HOSTED ? "index.html" : "Banefordeling-" + todayKey + ".html";
   hidePanel();
   try {
     const blob = new Blob([buildHtml()], {type:"text/html"});
@@ -637,10 +653,75 @@ $("nAdd").onclick = addMember; $("iok").onclick = importList; $("icopy").onclick
 $("nName").addEventListener("keydown", e => { if (e.key==="Enter") addMember(); });
 $("msearch").addEventListener("input", renderMembers);
 $("msave").onclick = saveVersion; $("mcopy").onclick = copyCode;
+
+/* ---------- GitHub-synkronisering af medlemmer ---------- */
+const GHTOK = "banefordeling-gh-token";
+const ghToken = () => { try { return localStorage.getItem(GHTOK) || ""; } catch(e){ return ""; } };
+let ghMsg = "", ghTimer = null, ghBusy = Promise.resolve();
+function ghUrl(){ return "https://api.github.com/repos/" + location.hostname.split(".")[0] + "/" + (location.pathname.split("/").filter(Boolean)[0] || "") + "/contents/medlemmer.json"; }
+function ghHeaders(raw){ const h = {"Accept": raw ? "application/vnd.github.raw+json" : "application/vnd.github+json"}; const t = ghToken(); if (t) h.Authorization = "Bearer " + t; return h; }
+function updateGh(){
+  if (!HOSTED) return;
+  $("gh").hidden = false;
+  const t = !!ghToken(); $("ghsetup").hidden = t; $("ghon").hidden = !t;
+  $("ghstat").textContent = ghMsg || (t ? "Forbundet til GitHub." : "Ikke forbundet – ændringer gemmes kun på denne enhed.");
+}
+function persistMembers(){ try { localStorage.setItem(MKEY, JSON.stringify({v:MVER, members:MEMBERS})); } catch(e){} }
+function schedulePush(){
+  if (!HOSTED) return;
+  if (!ghToken()) { updateGh(); return; }
+  clearTimeout(ghTimer); ghMsg = "Gemmer på GitHub …"; updateGh();
+  ghTimer = setTimeout(() => { ghBusy = ghBusy.then(pushMembers); }, 1200);
+}
+async function pushMembers(){
+  const ver = MVER, members = MEMBERS.slice();
+  try {
+    let sha; const g = await fetch(ghUrl(), {headers: ghHeaders(false), cache: "no-store"});
+    if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw new Error(g.status === 401 ? "token er ugyldig eller udløbet" : "fejl " + g.status);
+    const body = {message: "Opdater medlemmer", content: btoa(unescape(encodeURIComponent(JSON.stringify({v:ver, members})))) };
+    if (sha) body.sha = sha;
+    const p = await fetch(ghUrl(), {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, ghHeaders(false)), body: JSON.stringify(body)});
+    if (!p.ok) throw new Error(p.status === 401 || p.status === 403 || p.status === 404 ? "token mangler adgang (skal have Contents: Read and write til Banefordeling)" : "fejl " + p.status);
+    SAVED = Math.max(SAVED, ver); try { localStorage.setItem(SKEY, String(SAVED)); } catch(e){}
+    ghMsg = "Gemt på GitHub ✓ " + new Date().toLocaleTimeString("da-DK", {hour:"2-digit", minute:"2-digit"});
+  } catch(e){ ghMsg = "Kunne ikke gemme på GitHub: " + e.message; }
+  renderMembers();
+}
+async function pullMembers(){
+  try {
+    const r = await fetch(ghUrl(), {headers: ghHeaders(true), cache: "no-store"});
+    if (!r.ok) return false;
+    const j = JSON.parse(await r.text());
+    const ok = j && Array.isArray(j.members) && j.members.length && j.members.every(m => Array.isArray(m) && m[0] >= 100 && m[0] <= 999 && typeof m[1] === "string" && m[1].trim());
+    if (!ok) return false;
+    if (j.v > MVER) {
+      MEMBERS = j.members.map(m => [+m[0], clean(m[1])]).sort((a,b) => a[0]-b[0]); byNo = new Map(MEMBERS); MVER = j.v;
+      persistMembers(); SAVED = MVER; try { localStorage.setItem(SKEY, String(SAVED)); } catch(e){}
+      render(); renderMembers();
+    } else if (j.v === MVER) { SAVED = Math.max(SAVED, MVER); renderMembers(); }
+    else if (MVER > SAVED && ghToken()) schedulePush();
+    return true;
+  } catch(e){ return false; }
+}
+async function ghConnect(){
+  const t = $("ghtok").value.trim(); if (!t) return;
+  try { localStorage.setItem(GHTOK, t); } catch(e){ ghMsg = "Kan ikke gemme token i denne browser."; updateGh(); return; }
+  $("ghtok").value = ""; ghMsg = "Forbinder …"; updateGh();
+  try {
+    const r = await fetch(ghUrl(), {headers: ghHeaders(false), cache: "no-store"});
+    if (r.status === 401) { ghMsg = "Token er ugyldig."; try { localStorage.removeItem(GHTOK); } catch(e){} updateGh(); return; }
+    if (r.status === 404) { MVER = Date.now(); persistMembers(); await pushMembers(); }
+    else { await pullMembers(); ghMsg = "Forbundet til GitHub ✓"; }
+  } catch(e){ ghMsg = "Ingen forbindelse til GitHub."; }
+  renderMembers();
+}
+async function ghNow(){ if (!ghToken()) return; MVER = Date.now(); persistMembers(); ghMsg = "Gemmer på GitHub …"; updateGh(); await pushMembers(); }
+$("ghsave").onclick = ghConnect; $("ghnow").onclick = ghNow;
+$("ghoff").onclick = () => { try { localStorage.removeItem(GHTOK); } catch(e){} ghMsg = ""; updateGh(); };
 let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2200); }
 
 {const d=new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("date").textContent=d.charAt(0).toUpperCase()+d.slice(1);}
-render(); renderMembers();
+render(); renderMembers(); if (HOSTED) pullMembers();
 </script>
 </body>
 </html>
